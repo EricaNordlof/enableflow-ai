@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: enableflow-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_PROVIDER
+        value: demo
+      - key: USE_QDRANT
+        value: "false"

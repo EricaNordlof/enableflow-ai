@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EnableFlow AI | AI Enablement Portfolio Lab</title>
+  <meta name="description" content="AI enablement portfolio lab with RAG, reusable prompts, workflows, model routing and self-hosted AI concepts." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">EF</span>
+      <div>
+        <strong>EnableFlow AI</strong>
+        <small>AI enablement portfolio lab</small>
+      </div>
+    </div>
+    <div class="status" id="systemStatus"><span class="dot"></span>Loading</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="kicker">INTERNAL AI ENABLEMENT</span>
+        <h1>Turn AI into practical, reusable workflows.</h1>
+        <p>
+          A portfolio lab showing how AI can be adopted across a company:
+          reusable prompts, RAG, deterministic automation, model routing,
+          self-hosted AI concepts and human review.
+        </p>
+        <div class="hero-actions">
+          <button class="primary" data-scroll="knowledge">Try knowledge assistant</button>
+          <button data-scroll="workflows">Explore workflows</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <span>Core principle</span>
+        <strong>AI where interpretation adds value.</strong>
+        <p>Deterministic code where rules must be repeatable and auditable.</p>
+      </aside>
+    </section>
+
+    <section class="metrics">
+      <article><span>AI provider</span><strong id="providerMetric">—</strong></article>
+      <article><span>Departments</span><strong id="departmentMetric">—</strong></article>
+      <article><span>Reusable workflows</span><strong id="workflowMetric">—</strong></article>
+      <article><span>Knowledge mode</span><strong>RAG</strong></article>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span>ENABLEMENT</span>
+        <h2>One platform, several departments</h2>
+        <p>The goal is not one chatbot. The goal is a reusable AI and automation layer across the business.</p>
+      </div>
+      <div class="department-grid" id="departmentGrid"></div>
+    </section>
+
+    <section class="section" id="knowledge">
+      <div class="section-heading">
+        <span>RAG / INTERNAL KNOWLEDGE</span>
+        <h2>Ask questions grounded in internal documents</h2>
+        <p>The demo retrieves relevant internal context before the configured model answers.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <label for="knowledgeQuestion">Question</label>
+          <textarea id="knowledgeQuestion">What is the remote work policy and what security rules apply?</textarea>
+          <button class="primary" id="askKnowledge">Ask internal knowledge</button>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="result-title">
+            <strong>Answer</strong>
+            <span id="knowledgeProvider">Waiting</span>
+          </div>
+          <pre id="knowledgeResult">Run the example to see the RAG response.</pre>
+          <div id="sources"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflows">
+      <div class="section-heading">
+        <span>DETERMINISTIC + AI WORKFLOWS</span>
+        <h2>Know when AI should not make the decision</h2>
+        <p>
+          Finance threshold logic remains deterministic. AI can explain or summarize an exception,
+          but it should not invent the approval rule.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <label>Supplier</label>
+          <input id="supplier" value="Nordic Software AB" />
+
+          <label>Invoice total</label>
+          <input id="invoiceTotal" type="number" value="13500" />
+
+          <label>Purchase order total</label>
+          <input id="poTotal" type="number" value="12000" />
+
+          <button class="primary" id="runFinanceWorkflow">Run finance workflow</button>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="result-title">
+            <strong>Workflow result</strong>
+            <span>Deterministic</span>
+          </div>
+          <pre id="workflowResult">Run the workflow to see the result.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span>MODEL STRATEGY</span>
+        <h2>Commercial APIs and self-hosted models behind one interface</h2>
+      </div>
+
+      <div class="architecture">
+        <article><span>01</span><strong>Department workflow</strong><p>Teams use business workflows instead of raw model endpoints.</p></article>
+        <article><span>02</span><strong>Model gateway</strong><p>Provider abstraction for demo mode, Ollama and OpenAI-compatible APIs.</p></article>
+        <article><span>03</span><strong>RAG / vector layer</strong><p>Internal knowledge retrieval with Qdrant-ready architecture.</p></article>
+        <article><span>04</span><strong>Inference</strong><p>Commercial APIs or local Llama / Qwen through Ollama.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span>REUSABLE COMPONENTS</span>
+        <h2>Prompt library</h2>
+        <p>Prompts are reusable components with a purpose, department and required variables.</p>
+      </div>
+      <div class="prompt-grid" id="promptGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span>GOVERNANCE</span>
+        <h2>Practical safeguards</h2>
+      </div>
+      <div class="guardrail-grid">
+        <article><strong>Human review</strong><p>High-impact AI outputs remain drafts until a person reviews them.</p></article>
+        <article><strong>Data boundaries</strong><p>Sensitive data should only flow to explicitly approved providers.</p></article>
+        <article><strong>Auditability</strong><p>Track workflow, model provider and review requirements.</p></article>
+        <article><strong>Deterministic first</strong><p>Use code for rules that must always produce the same answer.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span>AUDIT</span>
+        <h2>Recent activity</h2>
+      </div>
+      <div class="audit-list" id="auditList"><div class="empty">No events yet.</div></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>EnableFlow AI</strong>
+    <span>Independent portfolio project demonstrating AI enablement, RAG, automation and self-hosted AI architecture.</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

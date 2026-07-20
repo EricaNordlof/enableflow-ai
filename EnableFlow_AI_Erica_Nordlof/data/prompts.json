@@ -1,0 +1,59 @@
+[
+  {
+    "id": "marketing-campaign-brief",
+    "name": "Campaign brief generator",
+    "department": "Marketing",
+    "description": "Turns a goal, audience and offer into a structured draft.",
+    "variables": [
+      {
+        "name": "goal"
+      },
+      {
+        "name": "audience"
+      },
+      {
+        "name": "offer"
+      }
+    ],
+    "template": "Create a concise campaign brief.\nGoal: {goal}\nAudience: {audience}\nOffer: {offer}\nReturn objective, audience insight, key message, channels, CTA and risks."
+  },
+  {
+    "id": "sales-account-brief",
+    "name": "Sales account brief",
+    "department": "Sales",
+    "description": "Structures known account context and separates facts from assumptions.",
+    "variables": [
+      {
+        "name": "account"
+      },
+      {
+        "name": "context"
+      }
+    ],
+    "template": "Create a sales account briefing for {account}.\nKnown context: {context}\nSeparate known facts from assumptions and suggest discovery questions."
+  },
+  {
+    "id": "hr-policy-summary",
+    "name": "HR policy explainer",
+    "department": "HR",
+    "description": "Rewrites policy text into plain language without changing meaning.",
+    "variables": [
+      {
+        "name": "policy_text"
+      }
+    ],
+    "template": "Explain this policy in plain language. Do not change obligations or invent exceptions.\n\n{policy_text}"
+  },
+  {
+    "id": "operations-incident-summary",
+    "name": "Incident summary",
+    "department": "Operations",
+    "description": "Converts incident notes into a structured review draft.",
+    "variables": [
+      {
+        "name": "incident_notes"
+      }
+    ],
+    "template": "Turn these notes into an incident summary with impact, timeline, actions, unresolved questions and follow-up owners.\n\n{incident_notes}"
+  }
+]

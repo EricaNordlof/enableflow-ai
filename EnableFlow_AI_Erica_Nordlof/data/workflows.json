@@ -1,0 +1,33 @@
+[
+  {
+    "id": "finance-invoice-review",
+    "name": "Invoice variance review",
+    "department": "Finance",
+    "mode": "deterministic",
+    "description": "Uses repeatable numeric rules. AI is intentionally not used for the approval threshold."
+  },
+  {
+    "id": "marketing-campaign-draft",
+    "name": "Campaign brief draft",
+    "department": "Marketing",
+    "mode": "ai-assisted",
+    "prompt_id": "marketing-campaign-brief",
+    "description": "Reusable AI-assisted campaign drafting with human review."
+  },
+  {
+    "id": "sales-account-brief",
+    "name": "Sales account briefing",
+    "department": "Sales",
+    "mode": "ai-assisted",
+    "prompt_id": "sales-account-brief",
+    "description": "AI-assisted account briefing that separates facts from assumptions."
+  },
+  {
+    "id": "operations-incident-summary",
+    "name": "Incident summary",
+    "department": "Operations",
+    "mode": "ai-assisted",
+    "prompt_id": "operations-incident-summary",
+    "description": "AI-assisted structuring of raw incident notes."
+  }
+]
